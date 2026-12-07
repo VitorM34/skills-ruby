@@ -43,7 +43,7 @@ Parar em um estágio, para depurar o build [Docker]:
 docker build --target build -t demo-build .
 ```
 
-Mais de uma arquitetura, para rodar também em ARM [Docker] (exige image store containerd ou builder próprio):
+Mais de uma arquitetura, para rodar também em ARM [Docker]. Docker Desktop e Docker Engine 29.0+ usam o image store containerd por padrão e não precisam de configuração; em Engine mais antigo, ative o containerd ou crie um builder com o driver `docker-container`:
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 .
@@ -83,10 +83,12 @@ RUN --mount=type=cache,target=/root/.gem \
 
 O Dockerfile do Rails instala as gems em `/usr/local/bundle` (`BUNDLE_PATH`). Não copie o exemplo sem ajustar e medir.
 
-Cache externo em CI (para exportar, `--cache-to`):
+Cache externo em CI, no formato da página de backends de cache [Docker] (`<registry>` e `<cache-image>` são do projeto):
 
 ```bash
-docker buildx build --cache-from type=registry,ref=user/app:buildcache .
+docker buildx build --push -t <registry>/<image> \
+  --cache-to type=registry,ref=<registry>/<cache-image>[,parameters...] \
+  --cache-from type=registry,ref=<registry>/<cache-image>[,parameters...] .
 ```
 
 ## Como diminuir o tamanho da imagem
@@ -413,7 +415,10 @@ docker compose -f compose.yaml -f compose.production.yaml up -d
 - Fixar digest dá repetibilidade, mas desliga correções automáticas.
   > "you're opting out of automated security fixes"
 
-A página do Docker recomenda Alpine em geral; o Dockerfile do Rails usa `slim`. Mantenha o do Rails, salvo decisão do projeto.
+- A página do Docker recomenda Alpine como base.
+  > "Docker recommends the Alpine image as it is tightly controlled and small in size"
+
+O Dockerfile gerado pelo Rails usa `slim` (Debian), não Alpine. Mantenha o do Rails, salvo decisão do projeto. [Autor]
 
 ## Memória e CPU (custo) [Rails Guides: tuning]
 
@@ -475,6 +480,10 @@ Em cada achado, informe arquivo, linha e fonte.
 - https://guides.rubyonrails.org/tuning_performance_for_deployment.html
 - https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 - https://docs.docker.com/build/building/best-practices/
+- https://docs.docker.com/build/cache/optimize/
+- https://docs.docker.com/build/cache/backends/
+- https://docs.docker.com/build/building/multi-stage/
+- https://docs.docker.com/build/building/multi-platform/
 - https://docs.docker.com/compose/how-tos/startup-order/
 - https://docs.docker.com/compose/how-tos/production/
 - https://docs.docker.com/compose/how-tos/use-secrets/
