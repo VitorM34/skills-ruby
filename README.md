@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-7-CC342D?style=flat-square" alt="7 skills">
+  <img src="https://img.shields.io/badge/skills-9-CC342D?style=flat-square" alt="9 skills">
   <img src="https://img.shields.io/badge/foco-back--end-111111?style=flat-square" alt="Foco em back-end">
   <img src="https://img.shields.io/badge/autorização-Pundit-8A1C1C?style=flat-square" alt="Pundit">
   <img src="https://img.shields.io/badge/idioma-pt--BR-009C3B?style=flat-square" alt="Português do Brasil">
@@ -39,6 +39,8 @@ Skills para o Claude Code implementar e revisar projetos **Ruby on Rails** no ba
 | [`rails-services`](rails-services/SKILL.md) | Montagem de services, clean code, SOLID | GitLab, Ruby Style Guide |
 | [`rails-serializers`](rails-serializers/SKILL.md) | Serializers e respostas JSON | Rails Guides, GitLab |
 | [`rails-docker`](rails-docker/SKILL.md) | Dockerfile, Compose, otimização e nuvem | Rails, Docker, AWS, Google, Azure |
+| [`rails-redis`](rails-redis/SKILL.md) | Redis: cache store, Action Cable, cliente, segurança e operação | Rails Guides, redis-rb, Redis |
+| [`rails-jobs`](rails-jobs/SKILL.md) | Jobs: Active Job, Solid Queue, Sidekiq, idempotência e operação | Rails Guides, Solid Queue, Sidekiq, GitLab |
 
 ## Instalação
 
@@ -83,9 +85,11 @@ Crie uma migration que adiciona status aos pedidos
 ├── assets/               # capa do README
 ├── rails-controllers/
 ├── rails-docker/
+├── rails-jobs/
 ├── rails-migrations/
 ├── rails-models/
 ├── rails-policies/
+├── rails-redis/
 ├── rails-serializers/
 ├── rails-services/       # cada pasta tem um SKILL.md
 ├── install.sh
